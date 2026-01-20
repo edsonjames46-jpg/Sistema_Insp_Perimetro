@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Conferência na Frota</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 15px;
+      }
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 200px;
+      }
+      .logo {
+        width: 50px;
+        height: 50px;
+        background-color: #2196f3;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 28px;
+        flex-shrink: 0;
+      }
+      .logo-text h2 {
+        color: #333;
+        margin: 0;
+        font-size: 20px;
+      }
+      .logo-text p {
+        color: #666;
+        margin: 0;
+        font-size: 11px;
+      }
+      .container {
+        background-color: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 22px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+      }
+      label {
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 13px;
+      }
+      input[type="date"],
+      input[type="time"],
+      input[type="text"],
+      select,
+      textarea {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+      }
+      select {
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 20px;
+        padding-right: 35px;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+        font-family: inherit;
+      }
+      .vehicle-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+      .vehicle-card {
+        background-color: #f9f9f9;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        padding: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .vehicle-card:active {
+        transform: scale(0.95);
+      }
+      .vehicle-card.selected {
+        border-color: #4caf50;
+        background-color: #e8f5e9;
+      }
+      .vehicle-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+      .vehicle-name {
+        font-weight: 600;
+        color: #333;
+        font-size: 12px;
+      }
+      .hidden {
+        display: none;
+      }
+      .radio-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+      }
+      .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .radio-option input[type="radio"] {
+        cursor: pointer;
+        width: 18px;
+        height: 18px;
+      }
+      .radio-option label {
+        margin: 0;
+        cursor: pointer;
+        font-weight: normal;
+        font-size: 14px;
+      }
+      .button-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 12px 16px;
+        border: none;
+        border-radius: 4px;
+        font-size: 14px;
+        cursor: pointer;
+        font-weight: 600;
+        transition:
+          background-color 0.3s,
+          transform 0.2s;
+        flex: 1;
+        min-width: 120px;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background-color: #4caf50;
+        color: white;
+      }
+      .btn-primary:hover {
+        background-color: #45a049;
+      }
+      .btn-secondary {
+        background-color: #2196f3;
+        color: white;
+      }
+      .btn-secondary:hover {
+        background-color: #0b7dda;
+      }
+      .btn-danger {
+        background-color: #f44336;
+        color: white;
+      }
+      .btn-danger:hover {
+        background-color: #da190b;
+      }
+      .alteracao-section {
+        background-color: #f9f9f9;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+      .success-message {
+        color: #4caf50;
+        background-color: #e8f5e9;
+        padding: 12px;
+        border-radius: 4px;
+        margin-top: 15px;
+        display: none;
+        font-size: 13px;
+      }
+      .error-message {
+        color: #f44336;
+        background-color: #ffebee;
+        padding: 12px;
+        border-radius: 4px;
+        margin-top: 15px;
+        display: none;
+        font-size: 13px;
+      }
+      .conferencia-list {
+        margin-top: 20px;
+      }
+      .conferencia-item {
+        background-color: #f0f0f0;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        border-left: 4px solid #2196f3;
+      }
+      .conferencia-item h4 {
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 14px;
+      }
+      .conferencia-item p {
+        margin: 4px 0;
+        font-size: 12px;
+        color: #555;
+      }
+      .conferencia-item img {
+        max-width: 100%;
+        height: auto;
+        margin-top: 8px;
+        border-radius: 4px;
+      }
+      .conferencia-item a {
+        color: #2196f3;
+        text-decoration: none;
+        font-size: 12px;
+      }
+      .photo-preview {
+        margin-top: 10px;
+      }
+      .photo-preview img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 4px;
+      }
+      .loading {
+        display: none;
+        text-align: center;
+        color: #2196f3;
+        font-weight: 600;
+        margin-top: 10px;
+      }
+      @media (min-width: 481px) {
+        .vehicle-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .button-group {
+          flex-wrap: nowrap;
+        }
+        button {
+          flex: auto;
+          min-width: auto;
+        }
+      }
+      @media (min-width: 768px) {
+        body {
+          padding: 20px;
+        }
+        .container {
+          padding: 20px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BOTÃO VOLTAR -->
+    <div style="background-color: #2196f3; padding: 15px; text-align: center">
+      <button
+        onclick="voltarAoMenu()"
+        style="
+          background-color: white;
+          color: #2196f3;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          font-weight: bold;
+          font-size: 14px;
+        "
+      >
+        ← Voltar ao Menu
+      </button>
+    </div>
+
+    <script>
+      function voltarAoMenu() {
+        window.location.href = "index.html";
+      }
+    </script>
+    <div class="page-header">
+      <div class="logo-section">
+        <div class="logo">🚗</div>
+        <div class="logo-text">
+          <h2>Frota da Segurança</h2>
+          <p>Conferência na Frota</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>Conferência na Frota</h1>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin-bottom: 15px;
+        "
+      >
+        <div class="form-group">
+          <label for="conferenceDate">Data da Conferência</label>
+          <input type="date" id="conferenceDate" name="conferenceDate" />
+        </div>
+        <div class="form-group">
+          <label for="conferenceTime">Horário da Conferência</label>
+          <input type="time" id="conferenceTime" name="conferenceTime" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Veículos Conferidos</label>
+        <div class="vehicle-grid" id="vehicleGrid">
+          <div class="vehicle-card" onclick="selectVehicle(this, 'Moto')">
+            <div class="vehicle-icon">🏍️</div>
+            <div class="vehicle-name">Moto</div>
+          </div>
+          <div class="vehicle-card" onclick="selectVehicle(this, 'Carro')">
+            <div class="vehicle-icon">🚗</div>
+            <div class="vehicle-name">Carro</div>
+          </div>
+          <div
+            class="vehicle-card"
+            onclick="selectVehicle(this, 'Gerador da PA')"
+          >
+            <div class="vehicle-icon">⚡</div>
+            <div class="vehicle-name">Gerador</div>
+          </div>
+        </div>
+        <input type="hidden" id="selectedVehicles" value="" />
+      </div>
+
+      <div class="alteracao-section">
+        <div class="form-group">
+          <label>Alguma Alteração?</label>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input
+                type="radio"
+                id="alteracaoNao"
+                name="alteracao"
+                value="nao"
+                checked
+                onchange="handleAlteracao()"
+              />
+              <label for="alteracaoNao">Não</label>
+            </div>
+            <div class="radio-option">
+              <input
+                type="radio"
+                id="alteracaoSim"
+                name="alteracao"
+                value="sim"
+                onchange="handleAlteracao()"
+              />
+              <label for="alteracaoSim">Sim</label>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="alteracaoVehicleSection"
+          class="hidden"
+          style="margin-top: 15px"
+        >
+          <div class="form-group">
+            <label for="alteracaoVehicle">Qual veículo foi alterado?</label>
+            <select id="alteracaoVehicle" name="alteracaoVehicle">
+              <option value="">Selecione um veículo</option>
+              <option value="Moto">Moto</option>
+              <option value="Carro">Carro</option>
+              <option value="Gerador da PA">Gerador da PA</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="placaVeiculo">Placa do Veículo</label>
+            <input
+              type="text"
+              id="placaVeiculo"
+              name="placaVeiculo"
+              placeholder="ABC-1234"
+              style="text-transform: uppercase"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="alteracaoDescricao">Descrição da Alteração</label>
+            <textarea
+              id="alteracaoDescricao"
+              name="alteracaoDescricao"
+              placeholder="Descreva a alteração..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="fotoAlteracao">Foto do Ocorrido</label>
+            <input
+              type="file"
+              id="fotoAlteracao"
+              name="fotoAlteracao"
+              accept="image/*"
+            />
+            <div id="fotoAlteracaoPreview" class="photo-preview"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="loading" id="loadingMessage">Enviando dados...</div>
+
+      <div class="button-group">
+        <button
+          class="btn-primary"
+          id="submitBtn"
+          onclick="submitConferencia()"
+          style="width: 100%"
+        >
+          Enviar Conferência
+        </button>
+        <button class="btn-secondary" onclick="resetForm()" style="width: 100%">
+          Limpar
+        </button>
+      </div>
+
+      <div id="successMessage" class="success-message"></div>
+      <div id="errorMessage" class="error-message"></div>
+
+      <div class="conferencia-list" id="conferenciaList"></div>
+    </div>
+
+    <script>
+      const GOOGLE_SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbyrFLTsY9vnBJVj_FS9EycxCAmcgbtZ0XRhMwpl77Q3PN0PkMbgfgE_Ap9pHcG9SHSjpw/exec";
+
+      let conferencias = [];
+      let selectedVehicles = [];
+
+      function initializeDateTime() {
+        const now = new Date();
+        document.getElementById("conferenceDate").valueAsDate = now;
+        document.getElementById("conferenceTime").value = now
+          .toTimeString()
+          .slice(0, 5);
+      }
+
+      function selectVehicle(element, vehicleName) {
+        element.classList.toggle("selected");
+
+        if (element.classList.contains("selected")) {
+          if (!selectedVehicles.includes(vehicleName)) {
+            selectedVehicles.push(vehicleName);
+          }
+        } else {
+          selectedVehicles = selectedVehicles.filter((v) => v !== vehicleName);
+        }
+
+        document.getElementById("selectedVehicles").value =
+          selectedVehicles.join(", ");
+      }
+
+      function handleAlteracao() {
+        const alteracaoSim = document.getElementById("alteracaoSim").checked;
+        const alteracaoVehicleSection = document.getElementById(
+          "alteracaoVehicleSection",
+        );
+
+        if (alteracaoSim) {
+          alteracaoVehicleSection.classList.remove("hidden");
+        } else {
+          alteracaoVehicleSection.classList.add("hidden");
+          document.getElementById("alteracaoVehicle").value = "";
+          document.getElementById("placaVeiculo").value = "";
+          document.getElementById("alteracaoDescricao").value = "";
+          document.getElementById("fotoAlteracao").value = "";
+          document.getElementById("fotoAlteracaoPreview").innerHTML = "";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document
+          .getElementById("fotoAlteracao")
+          .addEventListener("change", function (e) {
+            const file = e.target.files[0];
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = function (event) {
+                document.getElementById("fotoAlteracaoPreview").innerHTML =
+                  '<img src="' + event.target.result + '" alt="Foto">';
+              };
+              reader.readAsDataURL(file);
+            }
+          });
+      });
+
+      function submitConferencia() {
+        const date = document.getElementById("conferenceDate").value;
+        const time = document.getElementById("conferenceTime").value;
+        const vehicles = document.getElementById("selectedVehicles").value;
+        const alteracao = document.querySelector(
+          'input[name="alteracao"]:checked',
+        ).value;
+        const alteracaoVehicle =
+          document.getElementById("alteracaoVehicle").value;
+        const placaVeiculo = document.getElementById("placaVeiculo").value;
+        const alteracaoDescricao =
+          document.getElementById("alteracaoDescricao").value;
+        const fotoInput = document.getElementById("fotoAlteracao");
+
+        const successMessage = document.getElementById("successMessage");
+        const errorMessage = document.getElementById("errorMessage");
+        const loadingMessage = document.getElementById("loadingMessage");
+        const submitBtn = document.getElementById("submitBtn");
+
+        successMessage.style.display = "none";
+        errorMessage.style.display = "none";
+
+        if (!date || !time) {
+          errorMessage.textContent = "Preencha data e hora.";
+          errorMessage.style.display = "block";
+          return;
+        }
+
+        if (selectedVehicles.length === 0) {
+          errorMessage.textContent = "Selecione pelo menos um veiculo.";
+          errorMessage.style.display = "block";
+          return;
+        }
+
+        if (alteracao === "sim" && !alteracaoVehicle) {
+          errorMessage.textContent = "Selecione qual veiculo foi alterado.";
+          errorMessage.style.display = "block";
+          return;
+        }
+
+        if (alteracao === "sim" && !placaVeiculo.trim()) {
+          errorMessage.textContent = "Preencha a placa do veiculo.";
+          errorMessage.style.display = "block";
+          return;
+        }
+
+        if (alteracao === "sim" && !alteracaoDescricao.trim()) {
+          errorMessage.textContent = "Descreva a alteracao.";
+          errorMessage.style.display = "block";
+          return;
+        }
+
+        if (alteracao === "sim" && fotoInput.files.length === 0) {
+          errorMessage.textContent = "Anexe uma foto.";
+          errorMessage.style.display = "block";
+          return;
+        }
+
+        loadingMessage.style.display = "block";
+        submitBtn.disabled = true;
+
+        if (alteracao === "sim" && fotoInput.files.length > 0) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            const fotoData = e.target.result;
+            sendToGoogleScript(
+              date,
+              time,
+              vehicles,
+              alteracao,
+              alteracaoVehicle,
+              placaVeiculo,
+              alteracaoDescricao,
+              fotoData,
+            );
+          };
+          reader.readAsDataURL(fotoInput.files[0]);
+        } else {
+          sendToGoogleScript(
+            date,
+            time,
+            vehicles,
+            alteracao,
+            alteracaoVehicle,
+            placaVeiculo,
+            alteracaoDescricao,
+            null,
+          );
+        }
+      }
+
+      function sendToGoogleScript(
+        date,
+        time,
+        vehicles,
+        alteracao,
+        alteracaoVehicle,
+        placaVeiculo,
+        alteracaoDescricao,
+        fotoData,
+      ) {
+        const data = {
+          date: date,
+          time: time,
+          vehicles: vehicles,
+          alteracao: alteracao,
+          alteracaoVehicle: alteracao === "sim" ? alteracaoVehicle : "-",
+          placaVeiculo: alteracao === "sim" ? placaVeiculo : "-",
+          alteracaoDescricao: alteracao === "sim" ? alteracaoDescricao : "-",
+          foto: fotoData,
+        };
+
+        fetch(GOOGLE_SCRIPT_URL + "?action=addConferencia", {
+          method: "POST",
+          body: JSON.stringify(data),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            const loadingMessage = document.getElementById("loadingMessage");
+            const successMessage = document.getElementById("successMessage");
+            const errorMessage = document.getElementById("errorMessage");
+            const submitBtn = document.getElementById("submitBtn");
+
+            loadingMessage.style.display = "none";
+            submitBtn.disabled = false;
+
+            if (result.success) {
+              successMessage.textContent =
+                "Conferencia registrada com sucesso!";
+              successMessage.style.display = "block";
+
+              const conferencia = {
+                id: Date.now(),
+                date: date,
+                time: time,
+                vehicles: vehicles,
+                alteracao: alteracao,
+                alteracaoVehicle: alteracao === "sim" ? alteracaoVehicle : "-",
+                placaVeiculo: alteracao === "sim" ? placaVeiculo : "-",
+                alteracaoDescricao:
+                  alteracao === "sim" ? alteracaoDescricao : "-",
+                foto: fotoData,
+                fotoUrl: result.fotoUrl || null,
+              };
+
+              conferencias.push(conferencia);
+              resetForm();
+              displayConferencias();
+            } else {
+              errorMessage.textContent = "Erro: " + result.message;
+              errorMessage.style.display = "block";
+            }
+          })
+          .catch((error) => {
+            const loadingMessage = document.getElementById("loadingMessage");
+            const errorMessage = document.getElementById("errorMessage");
+            const submitBtn = document.getElementById("submitBtn");
+
+            loadingMessage.style.display = "none";
+            submitBtn.disabled = false;
+
+            console.error("Erro:", error);
+            errorMessage.textContent = "Erro ao enviar: " + error.message;
+            errorMessage.style.display = "block";
+          });
+      }
+
+      function displayConferencias() {
+        const conferenciaList = document.getElementById("conferenciaList");
+
+        if (conferencias.length === 0) {
+          conferenciaList.innerHTML = "";
+          return;
+        }
+
+        conferenciaList.innerHTML =
+          '<h3 style="margin-top: 20px; color: #333; border-bottom: 2px solid #2196F3; padding-bottom: 8px; font-size: 16px;">Historico</h3>';
+
+        conferencias.forEach((conf) => {
+          const confDiv = document.createElement("div");
+          confDiv.className = "conferencia-item";
+          let confHTML = "<h4>" + conf.date + " as " + conf.time + "</h4>";
+          confHTML += "<p><strong>Veiculos:</strong> " + conf.vehicles + "</p>";
+          confHTML +=
+            "<p><strong>Alteracao:</strong> " +
+            (conf.alteracao === "sim" ? "Sim" : "Nao") +
+            "</p>";
+
+          if (conf.alteracao === "sim") {
+            confHTML +=
+              "<p><strong>Veiculo:</strong> " + conf.alteracaoVehicle + "</p>";
+            confHTML +=
+              "<p><strong>Placa:</strong> " + conf.placaVeiculo + "</p>";
+            confHTML +=
+              "<p><strong>Descricao:</strong> " +
+              conf.alteracaoDescricao +
+              "</p>";
+
+            if (conf.fotoUrl) {
+              confHTML +=
+                '<p><a href="' +
+                conf.fotoUrl +
+                '" target="_blank">Ver foto no Drive</a></p>';
+            } else if (conf.foto) {
+              confHTML += '<img src="' + conf.foto + '" alt="Foto">';
+            }
+          }
+
+          confHTML +=
+            '<button class="btn-danger" style="margin-top: 8px; padding: 6px 10px; font-size: 12px; width: 100%;" onclick="deleteConferencia(' +
+            conf.id +
+            ')">Deletar</button>';
+          confDiv.innerHTML = confHTML;
+          conferenciaList.appendChild(confDiv);
+        });
+      }
+
+      function deleteConferencia(id) {
+        if (confirm("Deletar?")) {
+          conferencias = conferencias.filter((conf) => conf.id !== id);
+          displayConferencias();
+        }
+      }
+
+      function resetForm() {
+        document.getElementById("conferenceDate").valueAsDate = new Date();
+        document.getElementById("conferenceTime").value = new Date()
+          .toTimeString()
+          .slice(0, 5);
+
+        document.querySelectorAll(".vehicle-card").forEach((card) => {
+          card.classList.remove("selected");
+        });
+        selectedVehicles = [];
+        document.getElementById("selectedVehicles").value = "";
+
+        document.getElementById("alteracaoNao").checked = true;
+        document.getElementById("alteracaoVehicle").value = "";
+        document.getElementById("placaVeiculo").value = "";
+        document.getElementById("alteracaoDescricao").value = "";
+        document.getElementById("fotoAlteracao").value = "";
+        document.getElementById("fotoAlteracaoPreview").innerHTML = "";
+        document
+          .getElementById("alteracaoVehicleSection")
+          .classList.add("hidden");
+
+        document.getElementById("successMessage").style.display = "none";
+        document.getElementById("errorMessage").style.display = "none";
+      }
+
+      window.addEventListener("DOMContentLoaded", function () {
+        initializeDateTime();
+        loadConferencias();
+      });
+
+      function loadConferencias() {
+        fetch(GOOGLE_SCRIPT_URL + "?action=getAllConferencias", {
+          method: "POST",
+          body: JSON.stringify({}),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            if (result.success) {
+              conferencias = result.data;
+              displayConferencias();
+            }
+          })
+          .catch((error) => console.error("Erro ao carregar:", error));
+      }
+    </script>
+  </body>
+</html>

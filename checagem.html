@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Checagem de Cadastro</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 15px;
+      }
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 200px;
+      }
+      .logo {
+        width: 50px;
+        height: 50px;
+        background-color: #ff9800;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 28px;
+        flex-shrink: 0;
+      }
+      .logo-text h2 {
+        color: #333;
+        margin: 0;
+        font-size: 20px;
+      }
+      .logo-text p {
+        color: #666;
+        margin: 0;
+        font-size: 11px;
+      }
+      .container {
+        background-color: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 22px;
+      }
+      .tab-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .tab-btn {
+        padding: 15px;
+        border: 2px solid #ddd;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      .tab-btn:active {
+        transform: scale(0.98);
+      }
+      .tab-btn.active {
+        border-color: #4caf50;
+        background-color: #e8f5e9;
+        color: #2e7d32;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+      }
+      label {
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 13px;
+      }
+      input[type="date"],
+      input[type="file"],
+      textarea {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+        font-family: inherit;
+      }
+      .type-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+        margin-bottom: 15px;
+      }
+      .type-card {
+        background-color: white;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        padding: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 12px;
+      }
+      .type-card:active {
+        transform: scale(0.95);
+      }
+      .type-card.selected {
+        border-color: #4caf50;
+        background-color: #e8f5e9;
+        font-weight: 600;
+      }
+      .type-card-title {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+      }
+      .type-card-qty {
+        font-size: 18px;
+        font-weight: bold;
+        color: #4caf50;
+      }
+      .quantity-input-section {
+        background-color: #f0f0f0;
+        padding: 12px;
+        border-radius: 6px;
+        margin-top: 10px;
+        display: none;
+      }
+      .quantity-input-section.show {
+        display: block;
+      }
+      .quantity-input-group {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+      }
+      .quantity-input-group input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      .quantity-input-group button {
+        padding: 10px 15px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .quantity-input-group button:active {
+        transform: scale(0.98);
+      }
+      .hidden {
+        display: none;
+      }
+      .button-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+      button {
+        padding: 12px 16px;
+        border: none;
+        border-radius: 4px;
+        font-size: 14px;
+        cursor: pointer;
+        font-weight: 600;
+        transition:
+          background-color 0.3s,
+          transform 0.2s;
+        flex: 1;
+        min-width: 120px;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background-color: #4caf50;
+        color: white;
+      }
+      .btn-primary:hover {
+        background-color: #45a049;
+      }
+      .btn-secondary {
+        background-color: #2196f3;
+        color: white;
+      }
+      .btn-secondary:hover {
+        background-color: #0b7dda;
+      }
+      .btn-danger {
+        background-color: #f44336;
+        color: white;
+      }
+      .btn-danger:hover {
+        background-color: #da190b;
+      }
+      .success-message {
+        color: #4caf50;
+        background-color: #e8f5e9;
+        padding: 12px;
+        border-radius: 4px;
+        margin-top: 15px;
+        display: none;
+        font-size: 13px;
+        border-left: 4px solid #4caf50;
+      }
+      .error-message {
+        color: #f44336;
+        background-color: #ffebee;
+        padding: 12px;
+        border-radius: 4px;
+        margin-top: 15px;
+        display: none;
+        font-size: 13px;
+        border-left: 4px solid #f44336;
+      }
+      .total-section {
+        background-color: #e8f5e9;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        text-align: center;
+        border: 2px solid #4caf50;
+      }
+      .total-section h3 {
+        color: #2e7d32;
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+      .total-value {
+        font-size: 32px;
+        font-weight: bold;
+        color: #4caf50;
+      }
+      .checagem-list {
+        margin-top: 20px;
+      }
+      .checagem-item {
+        background-color: #f0f0f0;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        border-left: 4px solid #2196f3;
+      }
+      .checagem-item h4 {
+        margin-bottom: 8px;
+        color: #333;
+        font-size: 14px;
+      }
+      .checagem-item p {
+        margin: 4px 0;
+        font-size: 12px;
+        color: #555;
+      }
+      .form-section {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      .loading {
+        display: none;
+        text-align: center;
+        color: #2196f3;
+        font-weight: 600;
+        margin-top: 10px;
+      }
+      .loading.show {
+        display: block;
+      }
+      @media (min-width: 481px) {
+        .type-grid {
+          grid-template-columns: repeat(5, 1fr);
+        }
+        .button-group {
+          flex-wrap: nowrap;
+        }
+        button {
+          flex: auto;
+          min-width: auto;
+        }
+      }
+      @media (min-width: 768px) {
+        body {
+          padding: 20px;
+        }
+        .container {
+          padding: 20px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BOTÃO VOLTAR -->
+    <div
+      style="
+        background-color: #2196f3;
+        padding: 15px;
+        text-align: center;
+        margin-bottom: 15px;
+        border-radius: 8px;
+      "
+    >
+      <button
+        onclick="voltarAoMenu()"
+        style="
+          background-color: white;
+          color: #2196f3;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          font-weight: bold;
+          font-size: 14px;
+        "
+      >
+        ← Voltar ao Menu
+      </button>
+    </div>
+
+    <div class="page-header">
+      <div class="logo-section">
+        <div class="logo">📋</div>
+        <div class="logo-text">
+          <h2>Checagem</h2>
+          <p>Cadastro de Recebimento e Retorno</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>Checagem de Cadastro</h1>
+
+      <!-- BOTÕES DE SELEÇÃO -->
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="selectTab('recebido')">
+          📥 Recebido
+        </button>
+        <button class="tab-btn" onclick="selectTab('retorno')">
+          📤 Retorno
+        </button>
+      </div>
+
+      <!-- SEÇÃO RECEBIDO -->
+      <div id="recebidoSection" class="form-section">
+        <h2 style="font-size: 18px; margin-bottom: 15px; color: #333">
+          Registrar Recebimento
+        </h2>
+
+        <div class="form-group">
+          <label for="recebidoData">Data de Recebimento</label>
+          <input type="date" id="recebidoData" name="recebidoData" />
+        </div>
+
+        <div class="form-group">
+          <label>Tipos de Recebimento</label>
+          <div class="type-grid" id="recebidoTypeGrid">
+            <div
+              class="type-card"
+              onclick="openQuantityInput('recebido', 'Obra', this)"
+            >
+              <div class="type-card-title">Obra</div>
+              <div class="type-card-qty" id="recebido-Obra-qty">0</div>
+            </div>
+            <div
+              class="type-card"
+              onclick="
+                openQuantityInput('recebido', 'Colaborador de Residencia', this)
+              "
+            >
+              <div class="type-card-title">Colab. Residencia</div>
+              <div
+                class="type-card-qty"
+                id="recebido-Colaborador de Residencia-qty"
+              >
+                0
+              </div>
+            </div>
+            <div
+              class="type-card"
+              onclick="openQuantityInput('recebido', 'Organico', this)"
+            >
+              <div class="type-card-title">Organico</div>
+              <div class="type-card-qty" id="recebido-Organico-qty">0</div>
+            </div>
+            <div
+              class="type-card"
+              onclick="openQuantityInput('recebido', 'Personal', this)"
+            >
+              <div class="type-card-title">Personal</div>
+              <div class="type-card-qty" id="recebido-Personal-qty">0</div>
+            </div>
+            <div
+              class="type-card"
+              onclick="openQuantityInput('recebido', 'Colaborador ARN', this)"
+            >
+              <div class="type-card-title">Colab. ARN</div>
+              <div class="type-card-qty" id="recebido-Colaborador ARN-qty">
+                0
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INPUT DE QUANTIDADE RECEBIDO -->
+        <div id="recebidoQuantityInput" class="quantity-input-section">
+          <label style="font-weight: 600; margin-bottom: 10px; display: block"
+            >Quantidade para <span id="recebidoTypeLabel"></span
+          ></label>
+          <div class="quantity-input-group">
+            <input
+              type="number"
+              id="recebidoQtyValue"
+              placeholder="Digite a quantidade"
+              min="0"
+            />
+            <button type="button" onclick="addRecebidoQuantity()">
+              Adicionar
+            </button>
+          </div>
+        </div>
+
+        <!-- OBSERVAÇÕES RECEBIDO -->
+        <div class="form-group">
+          <label for="recebidoObservacoes">Observações (Opcional)</label>
+          <textarea
+            id="recebidoObservacoes"
+            name="recebidoObservacoes"
+            placeholder="Digite observações..."
+          ></textarea>
+        </div>
+
+        <!-- TOTAL RECEBIDO -->
+        <div id="recebidoTotal" class="total-section hidden">
+          <h3>Total Recebido</h3>
+          <div class="total-value" id="recebidoTotalValue">0</div>
+        </div>
+
+        <div class="loading" id="recebidoLoading">Enviando dados...</div>
+        <div class="success-message" id="recebidoSuccess"></div>
+        <div class="error-message" id="recebidoError"></div>
+
+        <div class="button-group" style="margin-top: 20px">
+          <button
+            class="btn-primary"
+            id="submitRecebidoBtn"
+            type="button"
+            onclick="submitRecebido()"
+            style="width: 100%"
+          >
+            ✓ Confirmar Recebimento
+          </button>
+        </div>
+      </div>
+
+      <!-- SEÇÃO RETORNO -->
+      <div id="retornoSection" class="form-section hidden">
+        <h2 style="font-size: 18px; margin-bottom: 15px; color: #333">
+          Registrar Retorno
+        </h2>
+
+        <div class="form-group">
+          <label for="retornoData">Data de Retorno</label>
+          <input type="date" id="retornoData" name="retornoData" />
+        </div>
+
+        <div class="form-group">
+          <label>Tipos de Retorno</label>
+          <div class="type-grid" id="retornoTypeGrid">
+            <div
+              class="type-card"
+              onclick="openQuantityInput('retorno', 'Obra', this)"
+            >
+              <div class="type-card-title">Obra</div>
+              <div class="type-card-qty" id="retorno-Obra-qty">0</div>
+            </div>
+            <div
+              class="type-card"
+              onclick="
+                openQuantityInput('retorno', 'Colaborador de Residencia', this)
+              "
+            >
+              <div class="type-card-title">Colab. Residencia</div>
+              <div
+                class="type-card-qty"
+                id="retorno-Colaborador de Residencia-qty"
+              >
+                0
+              </div>
+            </div>
+            <div
+              class="type-card"
+              onclick="openQuantityInput('retorno', 'Organico', this)"
+            >
+              <div class="type-card-title">Organico</div>
+              <div class="type-card-qty" id="retorno-Organico-qty">0</div>
+            </div>
+            <div
+              class="type-card"
+              onclick="openQuantityInput('retorno', 'Personal', this)"
+            >
+              <div class="type-card-title">Personal</div>
+              <div class="type-card-qty" id="retorno-Personal-qty">0</div>
+            </div>
+            <div
+              class="type-card"
+              onclick="openQuantityInput('retorno', 'Colaborador ARN', this)"
+            >
+              <div class="type-card-title">Colab. ARN</div>
+              <div class="type-card-qty" id="retorno-Colaborador ARN-qty">
+                0
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INPUT DE QUANTIDADE RETORNO -->
+        <div id="retornoQuantityInput" class="quantity-input-section">
+          <label style="font-weight: 600; margin-bottom: 10px; display: block"
+            >Quantidade para <span id="retornoTypeLabel"></span
+          ></label>
+          <div class="quantity-input-group">
+            <input
+              type="number"
+              id="retornoQtyValue"
+              placeholder="Digite a quantidade"
+              min="0"
+            />
+            <button type="button" onclick="addRetornoQuantity()">
+              Adicionar
+            </button>
+          </div>
+        </div>
+
+        <!-- OBSERVAÇÕES RETORNO -->
+        <div class="form-group">
+          <label for="retornoObservacoes">Observações (Opcional)</label>
+          <textarea
+            id="retornoObservacoes"
+            name="retornoObservacoes"
+            placeholder="Digite observações..."
+          ></textarea>
+        </div>
+
+        <!-- TOTAL RETORNO -->
+        <div id="retornoTotal" class="total-section hidden">
+          <h3>Total Retornado</h3>
+          <div class="total-value" id="retornoTotalValue">0</div>
+        </div>
+
+        <div class="loading" id="retornoLoading">Enviando dados...</div>
+        <div class="success-message" id="retornoSuccess"></div>
+        <div class="error-message" id="retornoError"></div>
+
+        <div class="button-group" style="margin-top: 20px">
+          <button
+            class="btn-primary"
+            id="submitRetornoBtn"
+            type="button"
+            onclick="submitRetorno()"
+            style="width: 100%"
+          >
+            ✓ Confirmar Retorno
+          </button>
+        </div>
+      </div>
+
+      <!-- LISTA DE CHECAGENS -->
+      <div class="checagem-list" id="checagemList"></div>
+    </div>
+
+    <script>
+      // ⭐ URL DO GOOGLE APPS SCRIPT - SUBSTITUA PELA SUA ⭐
+      const GOOGLE_SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbzdpSxJ6BdCVtBYOjzjqh0N4MiNxttqWPzJfevhS4iE7PZlgmOlwxQqECevIE4YrLp6/exec";
+
+      const tipos = [
+        "Obra",
+        "Colaborador de Residencia",
+        "Organico",
+        "Personal",
+        "Colaborador ARN",
+      ];
+
+      let recebidos = [];
+      let retornos = [];
+      let currentTab = "recebido";
+      let currentType = "";
+      let currentTypeTab = "";
+
+      // Inicializar datas
+      function initializeDateTime() {
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("recebidoData").value = today;
+        document.getElementById("retornoData").value = today;
+      }
+
+      // Selecionar aba
+      function selectTab(tab) {
+        currentTab = tab;
+        const recebidoSection = document.getElementById("recebidoSection");
+        const retornoSection = document.getElementById("retornoSection");
+        const buttons = document.querySelectorAll(".tab-btn");
+
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
+        if (tab === "recebido") {
+          recebidoSection.classList.remove("hidden");
+          retornoSection.classList.add("hidden");
+        } else {
+          recebidoSection.classList.add("hidden");
+          retornoSection.classList.remove("hidden");
+        }
+
+        document.getElementById("recebidoSuccess").style.display = "none";
+        document.getElementById("recebidoError").style.display = "none";
+        document.getElementById("retornoSuccess").style.display = "none";
+        document.getElementById("retornoError").style.display = "none";
+      }
+
+      // Abrir input de quantidade
+      function openQuantityInput(tab, type, element) {
+        currentTypeTab = tab;
+        currentType = type;
+
+        if (tab === "recebido") {
+          document
+            .getElementById("recebidoQuantityInput")
+            .classList.add("show");
+          document.getElementById("recebidoTypeLabel").textContent = type;
+          document.getElementById("recebidoQtyValue").value = "";
+          document.getElementById("recebidoQtyValue").focus();
+        } else {
+          document.getElementById("retornoQuantityInput").classList.add("show");
+          document.getElementById("retornoTypeLabel").textContent = type;
+          document.getElementById("retornoQtyValue").value = "";
+          document.getElementById("retornoQtyValue").focus();
+        }
+      }
+
+      // Adicionar quantidade recebido
+      function addRecebidoQuantity() {
+        const qty = parseInt(document.getElementById("recebidoQtyValue").value);
+
+        if (isNaN(qty) || qty <= 0) {
+          alert("Digite uma quantidade válida.");
+          return;
+        }
+
+        const qtyElement = document.getElementById(
+          "recebido-" + currentType + "-qty",
+        );
+        const currentQty = parseInt(qtyElement.textContent);
+        qtyElement.textContent = currentQty + qty;
+
+        document
+          .getElementById("recebidoQuantityInput")
+          .classList.remove("show");
+        document.getElementById("recebidoQtyValue").value = "";
+
+        updateRecebidoTotal();
+      }
+
+      // Adicionar quantidade retorno
+      function addRetornoQuantity() {
+        const qty = parseInt(document.getElementById("retornoQtyValue").value);
+
+        if (isNaN(qty) || qty <= 0) {
+          alert("Digite uma quantidade válida.");
+          return;
+        }
+
+        const qtyElement = document.getElementById(
+          "retorno-" + currentType + "-qty",
+        );
+        const currentQty = parseInt(qtyElement.textContent);
+        qtyElement.textContent = currentQty + qty;
+
+        document
+          .getElementById("retornoQuantityInput")
+          .classList.remove("show");
+        document.getElementById("retornoQtyValue").value = "";
+
+        updateRetornoTotal();
+      }
+
+      // Atualizar total recebido
+      function updateRecebidoTotal() {
+        let total = 0;
+        tipos.forEach((tipo) => {
+          const qty = parseInt(
+            document.getElementById("recebido-" + tipo + "-qty").textContent,
+          );
+          total += qty;
+        });
+
+        const totalSection = document.getElementById("recebidoTotal");
+        const totalValue = document.getElementById("recebidoTotalValue");
+
+        if (total > 0) {
+          totalSection.classList.remove("hidden");
+          totalValue.textContent = total;
+        } else {
+          totalSection.classList.add("hidden");
+        }
+      }
+
+      // Atualizar total retorno
+      function updateRetornoTotal() {
+        let total = 0;
+        tipos.forEach((tipo) => {
+          const qty = parseInt(
+            document.getElementById("retorno-" + tipo + "-qty").textContent,
+          );
+          total += qty;
+        });
+
+        const totalSection = document.getElementById("retornoTotal");
+        const totalValue = document.getElementById("retornoTotalValue");
+
+        if (total > 0) {
+          totalSection.classList.remove("hidden");
+          totalValue.textContent = total;
+        } else {
+          totalSection.classList.add("hidden");
+        }
+      }
+
+      // ⭐ SUBMETER RECEBIDO COM GOOGLE SCRIPT ⭐
+      function submitRecebido() {
+        const data = document.getElementById("recebidoData").value;
+        const observacoes = document.getElementById(
+          "recebidoObservacoes",
+        ).value;
+        const successMsg = document.getElementById("recebidoSuccess");
+        const errorMsg = document.getElementById("recebidoError");
+        const loadingMsg = document.getElementById("recebidoLoading");
+        const submitBtn = document.getElementById("submitRecebidoBtn");
+
+        successMsg.style.display = "none";
+        errorMsg.style.display = "none";
+
+        if (!data) {
+          errorMsg.textContent = "❌ Preencha a data de recebimento.";
+          errorMsg.style.display = "block";
+          return;
+        }
+
+        let total = 0;
+        const detalhes = {};
+        tipos.forEach((tipo) => {
+          const qty = parseInt(
+            document.getElementById("recebido-" + tipo + "-qty").textContent,
+          );
+          if (qty > 0) {
+            detalhes[tipo] = qty;
+            total += qty;
+          }
+        });
+
+        if (total === 0) {
+          errorMsg.textContent = "❌ Adicione pelo menos uma quantidade.";
+          errorMsg.style.display = "block";
+          return;
+        }
+
+        loadingMsg.classList.add("show");
+        submitBtn.disabled = true;
+
+        const payload = {
+          type: "recebido",
+          data: data,
+          total: total,
+          detalhes: detalhes,
+          observacoes: observacoes,
+        };
+
+        fetch(GOOGLE_SCRIPT_URL + "?action=addChecagem", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            loadingMsg.classList.remove("show");
+            submitBtn.disabled = false;
+
+            if (result.success) {
+              successMsg.textContent = "✓ Recebimento confirmado com sucesso!";
+              successMsg.style.display = "block";
+
+              // Limpar formulário
+              document.getElementById("recebidoData").value = new Date()
+                .toISOString()
+                .split("T")[0];
+              tipos.forEach((tipo) => {
+                document.getElementById(
+                  "recebido-" + tipo + "-qty",
+                ).textContent = "0";
+              });
+              document.getElementById("recebidoTotal").classList.add("hidden");
+              document.getElementById("recebidoObservacoes").value = "";
+
+              // Atualizar lista
+              loadChecagens();
+            } else {
+              errorMsg.textContent = "❌ Erro: " + result.message;
+              errorMsg.style.display = "block";
+            }
+          })
+          .catch((error) => {
+            loadingMsg.classList.remove("show");
+            submitBtn.disabled = false;
+            console.error("Erro:", error);
+            errorMsg.textContent = "❌ Erro ao enviar: " + error.message;
+            errorMsg.style.display = "block";
+          });
+      }
+
+      // ⭐ SUBMETER RETORNO COM GOOGLE SCRIPT ⭐
+      function submitRetorno() {
+        const data = document.getElementById("retornoData").value;
+        const observacoes = document.getElementById("retornoObservacoes").value;
+        const successMsg = document.getElementById("retornoSuccess");
+        const errorMsg = document.getElementById("retornoError");
+        const loadingMsg = document.getElementById("retornoLoading");
+        const submitBtn = document.getElementById("submitRetornoBtn");
+
+        successMsg.style.display = "none";
+        errorMsg.style.display = "none";
+
+        if (!data) {
+          errorMsg.textContent = "❌ Preencha a data de retorno.";
+          errorMsg.style.display = "block";
+          return;
+        }
+
+        let total = 0;
+        const detalhes = {};
+        tipos.forEach((tipo) => {
+          const qty = parseInt(
+            document.getElementById("retorno-" + tipo + "-qty").textContent,
+          );
+          if (qty > 0) {
+            detalhes[tipo] = qty;
+            total += qty;
+          }
+        });
+
+        if (total === 0) {
+          errorMsg.textContent = "❌ Adicione pelo menos uma quantidade.";
+          errorMsg.style.display = "block";
+          return;
+        }
+
+        loadingMsg.classList.add("show");
+        submitBtn.disabled = true;
+
+        const payload = {
+          type: "retorno",
+          data: data,
+          total: total,
+          detalhes: detalhes,
+          observacoes: observacoes,
+        };
+
+        fetch(GOOGLE_SCRIPT_URL + "?action=addChecagem", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            loadingMsg.classList.remove("show");
+            submitBtn.disabled = false;
+
+            if (result.success) {
+              successMsg.textContent = "✓ Retorno confirmado com sucesso!";
+              successMsg.style.display = "block";
+
+              // Limpar formulário
+              document.getElementById("retornoData").value = new Date()
+                .toISOString()
+                .split("T")[0];
+              tipos.forEach((tipo) => {
+                document.getElementById(
+                  "retorno-" + tipo + "-qty",
+                ).textContent = "0";
+              });
+              document.getElementById("retornoTotal").classList.add("hidden");
+              document.getElementById("retornoObservacoes").value = "";
+
+              // Atualizar lista
+              loadChecagens();
+            } else {
+              errorMsg.textContent = "❌ Erro: " + result.message;
+              errorMsg.style.display = "block";
+            }
+          })
+          .catch((error) => {
+            loadingMsg.classList.remove("show");
+            submitBtn.disabled = false;
+            console.error("Erro:", error);
+            errorMsg.textContent = "❌ Erro ao enviar: " + error.message;
+            errorMsg.style.display = "block";
+          });
+      }
+
+      // ⭐ CARREGAR CHECAGENS DO GOOGLE SCRIPT ⭐
+      function loadChecagens() {
+        fetch(GOOGLE_SCRIPT_URL + "?action=getAllChecagens", {
+          method: "POST",
+          body: JSON.stringify({}),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            if (result.success) {
+              recebidos = result.data.filter((c) => c.tipo === "recebido");
+              retornos = result.data.filter((c) => c.tipo === "retorno");
+              displayChecagens();
+            }
+          })
+          .catch((error) => console.error("Erro ao carregar:", error));
+      }
+
+      // Exibir checagens
+      function displayChecagens() {
+        const checagemList = document.getElementById("checagemList");
+        checagemList.innerHTML = "";
+
+        if (recebidos.length === 0 && retornos.length === 0) {
+          return;
+        }
+
+        // Exibir recebimentos
+        if (recebidos.length > 0) {
+          const recebidoTitle = document.createElement("h3");
+          recebidoTitle.style.cssText =
+            "margin-top: 20px; color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 8px; font-size: 16px;";
+          recebidoTitle.textContent = "📥 Recebimentos Registrados";
+          checagemList.appendChild(recebidoTitle);
+
+          recebidos.forEach((rec) => {
+            const recDiv = document.createElement("div");
+            recDiv.className = "checagem-item";
+            recDiv.style.borderLeftColor = "#4CAF50";
+
+            let detalhesHTML = "";
+            Object.keys(rec.detalhes).forEach((tipo) => {
+              detalhesHTML +=
+                "<p style='margin-left: 10px;'>• " +
+                tipo +
+                ": " +
+                rec.detalhes[tipo] +
+                "</p>";
+            });
+
+            recDiv.innerHTML =
+              "<h4>" +
+              rec.data +
+              " - Total: " +
+              rec.total +
+              "</h4>" +
+              "<p><strong>Detalhes:</strong></p>" +
+              detalhesHTML +
+              (rec.observacoes
+                ? "<p><strong>Observações:</strong> " + rec.observacoes + "</p>"
+                : "") +
+              "<p style='font-size: 11px; color: #999;'>" +
+              rec.timestamp +
+              "</p>" +
+              "<button class='btn-danger' style='margin-top: 8px; padding: 6px 10px; font-size: 12px; width: 100%;' onclick='deleteChecagem(\"" +
+              rec.id +
+              "\")'>🗑️ Deletar</button>";
+            checagemList.appendChild(recDiv);
+          });
+        }
+
+        // Exibir retornos
+        if (retornos.length > 0) {
+          const retornoTitle = document.createElement("h3");
+          retornoTitle.style.cssText =
+            "margin-top: 20px; color: #333; border-bottom: 2px solid #FF9800; padding-bottom: 8px; font-size: 16px;";
+          retornoTitle.textContent = "📤 Retornos Registrados";
+          checagemList.appendChild(retornoTitle);
+
+          retornos.forEach((ret) => {
+            const retDiv = document.createElement("div");
+            retDiv.className = "checagem-item";
+            retDiv.style.borderLeftColor = "#FF9800";
+
+            let detalhesHTML = "";
+            Object.keys(ret.detalhes).forEach((tipo) => {
+              detalhesHTML +=
+                "<p style='margin-left: 10px;'>• " +
+                tipo +
+                ": " +
+                ret.detalhes[tipo] +
+                "</p>";
+            });
+
+            retDiv.innerHTML =
+              "<h4>" +
+              ret.data +
+              " - Total: " +
+              ret.total +
+              "</h4>" +
+              "<p><strong>Detalhes:</strong></p>" +
+              detalhesHTML +
+              (ret.observacoes
+                ? "<p><strong>Observações:</strong> " + ret.observacoes + "</p>"
+                : "") +
+              "<p style='font-size: 11px; color: #999;'>" +
+              ret.timestamp +
+              "</p>" +
+              "<button class='btn-danger' style='margin-top: 8px; padding: 6px 10px; font-size: 12px; width: 100%;' onclick='deleteChecagem(\"" +
+              ret.id +
+              "\")'>🗑️ Deletar</button>";
+            checagemList.appendChild(retDiv);
+          });
+        }
+      }
+
+      // ⭐ DELETAR CHECAGEM DO GOOGLE SCRIPT ⭐
+      function deleteChecagem(id) {
+        if (confirm("Tem certeza que deseja deletar?")) {
+          fetch(GOOGLE_SCRIPT_URL + "?action=deleteChecagem", {
+            method: "POST",
+            body: JSON.stringify({ id: id }),
+          })
+            .then((response) => response.json())
+            .then((result) => {
+              if (result.success) {
+                loadChecagens();
+              } else {
+                alert("Erro ao deletar: " + result.message);
+              }
+            })
+            .catch((error) => console.error("Erro:", error));
+        }
+      }
+
+      // Voltar ao menu
+      function voltarAoMenu() {
+        window.location.href = "index.html";
+      }
+
+      // Carregar dados ao abrir
+      window.addEventListener("DOMContentLoaded", function () {
+        initializeDateTime();
+        loadChecagens();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#667eea" />
+    <title>Inspetor de Perímetro - Sistema de Acesso</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+      }
+
+      /* ⭐ TELA DE LOGIN ⭐ */
+      .login-container {
+        background-color: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        max-width: 400px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .login-logo {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        margin: 0 auto 15px;
+      }
+
+      .login-header h1 {
+        color: #333;
+        font-size: 24px;
+        margin-bottom: 5px;
+      }
+
+      .login-header p {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-group label {
+        color: #333;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .form-group input {
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .login-button {
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .login-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+      }
+
+      .login-button:active {
+        transform: scale(0.98);
+      }
+
+      .error-message {
+        background-color: #ffebee;
+        color: #f44336;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      /* ⭐ MENU PRINCIPAL ⭐ */
+      .menu-container {
+        display: none;
+        background-color: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        max-width: 600px;
+        width: 100%;
+      }
+
+      .menu-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .menu-header h1 {
+        color: #333;
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .menu-header p {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .menu-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .menu-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .menu-card:active {
+        transform: scale(0.98);
+      }
+
+      .menu-card-icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+
+      .menu-card-title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .logout-button {
+        width: 100%;
+        padding: 12px;
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .logout-button:hover {
+        background-color: #da190b;
+      }
+
+      /* ⭐ CONTAINER DE MÓDULOS ⭐ */
+      .module-container {
+        display: none;
+        width: 100%;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+      }
+
+      .module-container.active {
+        display: block;
+      }
+
+      .module-header {
+        background-color: white;
+        padding: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .module-header h2 {
+        color: #333;
+        font-size: 20px;
+      }
+
+      .back-button {
+        padding: 10px 20px;
+        background-color: #2196f3;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .back-button:hover {
+        background-color: #0b7dda;
+      }
+
+      .module-content {
+        width: 100%;
+        height: calc(100vh - 60px);
+        overflow-y: auto;
+      }
+
+      .module-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      @media (max-width: 480px) {
+        .login-container {
+          padding: 20px;
+        }
+
+        .menu-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .menu-header h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ⭐ TELA DE LOGIN ⭐ -->
+    <div class="login-container" id="loginContainer">
+      <div class="login-header">
+        <div class="login-logo">Z</div>
+        <h1>Inspetor de Perímetro</h1>
+        <p>Sistema de Segurança</p>
+      </div>
+
+      <div class="error-message" id="errorMessage"></div>
+
+      <form onsubmit="fazerLogin(event)">
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Digite seu usuário"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Digite sua senha"
+            required
+          />
+        </div>
+
+        <button type="submit" class="login-button">Entrar</button>
+      </form>
+
+      <p style="text-align: center; color: #999; font-size: 12px">
+        Usuário: <strong>admin</strong> | Senha: <strong>1234</strong>
+      </p>
+    </div>
+
+    <!-- ⭐ MENU PRINCIPAL ⭐ -->
+    <div class="menu-container" id="menuContainer">
+      <div class="menu-header">
+        <h1>Bem-vindo!</h1>
+        <p>Escolha um módulo para começar</p>
+      </div>
+
+      <div class="menu-grid">
+        <div
+          class="menu-card"
+          onclick="abrirModulo('checagem', 'Checagem de Cadastro')"
+        >
+          <div class="menu-card-icon">📋</div>
+          <div class="menu-card-title">Checagem</div>
+        </div>
+
+        <div
+          class="menu-card"
+          onclick="abrirModulo('frota', 'Conferência na Frota')"
+        >
+          <div class="menu-card-icon">🚗</div>
+          <div class="menu-card-title">Frota</div>
+        </div>
+
+        <div
+          class="menu-card"
+          onclick="abrirModulo('inspecao', 'Inspeção de Perímetro')"
+        >
+          <div class="menu-card-icon">🔍</div>
+          <div class="menu-card-title">Inspeção</div>
+        </div>
+
+        <div
+          class="menu-card"
+          onclick="abrirModulo('painel', 'Painel de Controle')"
+        >
+          <div class="menu-card-icon">📊</div>
+          <div class="menu-card-title">Painel</div>
+        </div>
+      </div>
+
+      <button class="logout-button" onclick="fazerLogout()">Sair</button>
+    </div>
+
+    <!-- ⭐ CONTAINER DE MÓDULOS ⭐ -->
+    <div class="module-container" id="moduleContainer">
+      <div class="module-header">
+        <h2 id="moduleTitle">Módulo</h2>
+        <button class="back-button" onclick="voltarAoMenu()">← Voltar</button>
+      </div>
+      <div class="module-content">
+        <iframe id="moduleIframe" class="module-iframe"></iframe>
+      </div>
+    </div>
+
+    <script>
+      // ⭐ CREDENCIAIS (você pode mudar aqui) ⭐
+      const CREDENCIAIS = {
+        usuario: "admin",
+        senha: "1234",
+      };
+
+      // Verificar se já está logado
+      window.addEventListener("load", function () {
+        const usuarioLogado = localStorage.getItem("usuarioLogado");
+        if (usuarioLogado) {
+          mostrarMenu();
+        }
+      });
+
+      // Fazer login
+      function fazerLogin(event) {
+        event.preventDefault();
+
+        const usuario = document.getElementById("username").value;
+        const senha = document.getElementById("password").value;
+        const errorMessage = document.getElementById("errorMessage");
+
+        if (usuario === CREDENCIAIS.usuario && senha === CREDENCIAIS.senha) {
+          // Login bem-sucedido
+          localStorage.setItem("usuarioLogado", usuario);
+          errorMessage.classList.remove("show");
+          mostrarMenu();
+        } else {
+          // Login falhou
+          errorMessage.textContent = "❌ Usuário ou senha incorretos!";
+          errorMessage.classList.add("show");
+          document.getElementById("password").value = "";
+        }
+      }
+
+      // Mostrar menu principal
+      function mostrarMenu() {
+        document.getElementById("loginContainer").style.display = "none";
+        document.getElementById("menuContainer").style.display = "block";
+      }
+
+      // Abrir módulo
+      function abrirModulo(modulo, titulo) {
+        const moduleContainer = document.getElementById("moduleContainer");
+        const moduleTitle = document.getElementById("moduleTitle");
+        const moduleIframe = document.getElementById("moduleIframe");
+
+        // Mapear módulos para seus arquivos
+        const modulos = {
+          checagem: "checagem.html",
+          frota: "frota.html",
+          inspecao: "inspecao.html",
+          painel: "painel.html",
+        };
+
+        moduleTitle.textContent = titulo;
+        moduleIframe.src = modulos[modulo];
+
+        document.getElementById("menuContainer").style.display = "none";
+        moduleContainer.classList.add("active");
+      }
+
+      // Voltar ao menu
+      function voltarAoMenu() {
+        const moduleContainer = document.getElementById("moduleContainer");
+        moduleContainer.classList.remove("active");
+        document.getElementById("menuContainer").style.display = "block";
+        document.getElementById("moduleIframe").src = "";
+      }
+
+      // Fazer logout
+      function fazerLogout() {
+        localStorage.removeItem("usuarioLogado");
+        document.getElementById("loginContainer").style.display = "flex";
+        document.getElementById("menuContainer").style.display = "none";
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+      }
+    </script>
+  </body>
+</html>

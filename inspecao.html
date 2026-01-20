@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#4caf50" />
+    <title>Inspeção de Perímetro</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          Cantarell, sans-serif;
+        background-color: #f4f4f4;
+        padding: 0;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .container {
+        background-color: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        max-width: 1000px;
+        margin: 10px auto;
+        width: calc(100% - 20px);
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 15px;
+        font-size: clamp(20px, 5vw, 32px);
+        word-break: break-word;
+      }
+
+      h2 {
+        font-size: clamp(18px, 4vw, 24px);
+        margin-bottom: 10px;
+      }
+
+      h3 {
+        font-size: clamp(16px, 3.5vw, 20px);
+        margin-bottom: 8px;
+      }
+
+      h4 {
+        font-size: clamp(14px, 3vw, 18px);
+        margin-bottom: 6px;
+      }
+
+      .header-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 15px;
+        padding: 12px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      label {
+        margin-bottom: 4px;
+        font-weight: 600;
+        color: #333;
+        font-size: clamp(12px, 2.5vw, 14px);
+      }
+
+      input[type="text"],
+      input[type="date"],
+      input[type="time"],
+      input[type="number"],
+      input[type="file"],
+      select {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        font-family: inherit;
+        width: 100%;
+        -webkit-appearance: none;
+        appearance: none;
+        background-color: white;
+      }
+
+      input[type="file"] {
+        padding: 8px;
+      }
+
+      select {
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+        background-size: 20px;
+        padding-right: 30px;
+      }
+
+      input[readonly] {
+        background-color: #f0f0f0;
+        cursor: not-allowed;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #4caf50;
+        box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+      }
+
+      .button-group {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        padding: 12px 16px;
+        border: none;
+        border-radius: 4px;
+        font-size: clamp(12px, 2.5vw, 14px);
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        flex: 1;
+        min-width: 120px;
+        touch-action: manipulation;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background-color: #4caf50;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #45a049;
+      }
+
+      .btn-primary:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        background-color: #2196f3;
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        background-color: #0b7dda;
+      }
+
+      .btn-danger {
+        background-color: #f44336;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background-color: #da190b;
+      }
+
+      .location-info {
+        padding: 12px;
+        background-color: #e3f2fd;
+        border-left: 4px solid #2196f3;
+        border-radius: 4px;
+        margin-top: 10px;
+        font-size: clamp(12px, 2.5vw, 13px);
+        display: none;
+        word-break: break-word;
+      }
+
+      .location-info.show {
+        display: block;
+      }
+
+      .address-section {
+        background-color: #f9f9f9;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 12px;
+      }
+
+      .address-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .error-message,
+      .success-message,
+      .warning-message {
+        padding: 10px;
+        border-radius: 4px;
+        margin-top: 8px;
+        display: none;
+        font-size: clamp(12px, 2.5vw, 13px);
+        word-break: break-word;
+      }
+
+      .error-message {
+        color: #f44336;
+        background-color: #ffebee;
+      }
+
+      .success-message {
+        color: #4caf50;
+        background-color: #e8f5e9;
+      }
+
+      .warning-message {
+        color: #ff9800;
+        background-color: #fff3e0;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .reports-section {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 2px solid #ddd;
+        display: none;
+      }
+
+      .reports-section.show {
+        display: block;
+      }
+
+      .report-form {
+        background-color: #f9f9f9;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+      }
+
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        resize: vertical;
+        min-height: 80px;
+        font-family: inherit;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      .photo-section {
+        background-color: #f0f0f0;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 12px;
+        margin-bottom: 12px;
+      }
+
+      .photo-section h4 {
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .photo-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .photo-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .photo-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .photo-gallery-item {
+        position: relative;
+        border-radius: 4px;
+        overflow: hidden;
+        aspect-ratio: 1;
+      }
+
+      .photo-gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border: 1px solid #ccc;
+      }
+
+      .photo-gallery-item .remove-btn {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .reports-list {
+        margin-top: 15px;
+      }
+
+      .report-item {
+        background-color: #f0f0f0;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        border-left: 4px solid #2196f3;
+        word-break: break-word;
+      }
+
+      .report-item h4 {
+        margin-bottom: 8px;
+        color: #333;
+      }
+
+      .report-item p {
+        margin: 4px 0;
+        font-size: clamp(12px, 2.5vw, 13px);
+        color: #555;
+      }
+
+      .summary-section {
+        background-color: #e8f5e9;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+        display: none;
+      }
+
+      .summary-section.show {
+        display: block;
+      }
+
+      .summary-section h3 {
+        color: #2e7d32;
+        margin-bottom: 8px;
+      }
+
+      .summary-item {
+        margin: 6px 0;
+        font-size: clamp(12px, 2.5vw, 14px);
+        color: #333;
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: clamp(11px, 2vw, 12px);
+        font-weight: 600;
+        margin-top: 8px;
+      }
+
+      .status-active {
+        background-color: #4caf50;
+        color: white;
+      }
+
+      .status-inactive {
+        background-color: #ccc;
+        color: #333;
+      }
+
+      #cameraModal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+      }
+
+      #cameraModal.show {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #cameraContainer {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        padding: 10px;
+      }
+
+      #cameraVideo {
+        width: 100%;
+        border-radius: 8px;
+        max-height: 70vh;
+        object-fit: cover;
+      }
+
+      #cameraCanvas {
+        display: none;
+      }
+
+      .camera-controls {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .camera-controls button {
+        padding: 12px 20px;
+        font-size: clamp(12px, 2.5vw, 14px);
+        min-width: 100px;
+      }
+
+      #routeEndModal {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+      }
+
+      #routeEndModal.show {
+        display: flex;
+      }
+
+      .route-end-content {
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .route-end-content h2 {
+        color: #4caf50;
+        margin-bottom: 15px;
+        font-size: clamp(20px, 5vw, 28px);
+      }
+
+      .route-end-item {
+        background-color: #f9f9f9;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        border-left: 4px solid #2196f3;
+        text-align: left;
+      }
+
+      .route-end-item label {
+        font-weight: 600;
+        color: #333;
+        display: block;
+        margin-bottom: 4px;
+        font-size: clamp(12px, 2.5vw, 14px);
+      }
+
+      .route-end-item .value {
+        font-size: clamp(14px, 3vw, 18px);
+        color: #2196f3;
+        font-weight: 600;
+        word-break: break-word;
+      }
+
+      .route-end-distance {
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+      }
+
+      .route-end-distance .label {
+        font-size: clamp(12px, 2.5vw, 14px);
+        opacity: 0.9;
+      }
+
+      .route-end-distance .value {
+        font-size: clamp(28px, 8vw, 36px);
+        font-weight: 700;
+        margin-top: 8px;
+        color: white;
+      }
+
+      .route-end-buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+
+      .route-end-buttons button {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: clamp(12px, 2.5vw, 14px);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        min-width: 100px;
+      }
+
+      .route-end-buttons .btn-primary {
+        background-color: #4caf50;
+        color: white;
+      }
+
+      .route-end-buttons .btn-primary:hover {
+        background-color: #45a049;
+      }
+
+      .route-end-buttons .btn-secondary {
+        background-color: #2196f3;
+        color: white;
+      }
+
+      .route-end-buttons .btn-secondary:hover {
+        background-color: #0b7dda;
+      }
+
+      /* RESPONSIVO PARA DIFERENTES TAMANHOS */
+      @media (max-width: 480px) {
+        .container {
+          padding: 10px;
+          margin: 5px auto;
+          border-radius: 4px;
+        }
+
+        .header-section {
+          grid-template-columns: 1fr;
+          gap: 8px;
+          padding: 10px;
+        }
+
+        .button-group {
+          flex-direction: column;
+          gap: 6px;
+        }
+
+        button {
+          width: 100%;
+          padding: 14px;
+          min-width: unset;
+        }
+
+        .address-grid {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .photo-buttons {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+
+        .photo-gallery {
+          grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+          gap: 6px;
+        }
+
+        .route-end-buttons {
+          flex-direction: column;
+        }
+
+        .route-end-buttons button {
+          width: 100%;
+        }
+
+        .camera-controls {
+          flex-direction: column;
+        }
+
+        .camera-controls button {
+          width: 100%;
+        }
+      }
+
+      @media (min-width: 481px) and (max-width: 768px) {
+        .container {
+          padding: 12px;
+          margin: 8px auto;
+        }
+
+        .photo-gallery {
+          grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        }
+      }
+
+      @media (min-width: 769px) {
+        .container {
+          padding: 20px;
+          margin: 15px auto;
+        }
+
+        .header-section {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .button-group {
+          flex-direction: row;
+        }
+
+        button {
+          flex: 0 1 auto;
+          min-width: 140px;
+        }
+
+        .photo-gallery {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+      }
+
+      /* OTIMIZAÇÕES PARA TOQUE */
+      @media (hover: none) and (pointer: coarse) {
+        button {
+          padding: 14px 16px;
+          font-size: 16px;
+        }
+
+        input,
+        select,
+        textarea {
+          font-size: 16px;
+        }
+      }
+
+      /* IMPRESSÃO */
+      @media print {
+        .button-group,
+        #cameraModal,
+        #routeEndModal {
+          display: none;
+        }
+
+        .container {
+          box-shadow: none;
+          page-break-inside: avoid;
+        }
+      }
+
+      /* MODO ESCURO (OPCIONAL) */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #1a1a1a;
+          color: #e0e0e0;
+        }
+
+        .container {
+          background-color: #2a2a2a;
+          color: #e0e0e0;
+        }
+
+        input,
+        select,
+        textarea {
+          background-color: #3a3a3a;
+          color: #e0e0e0;
+          border-color: #555;
+        }
+
+        .header-section,
+        .address-section,
+        .report-form,
+        .photo-section {
+          background-color: #3a3a3a;
+        }
+
+        .report-item {
+          background-color: #3a3a3a;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BOTÃO VOLTAR -->
+    <div style="background-color: #2196f3; padding: 15px; text-align: center">
+      <button
+        onclick="voltarAoMenu()"
+        style="
+          background-color: white;
+          color: #2196f3;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          font-weight: bold;
+          font-size: 14px;
+        "
+      >
+        ← Voltar ao Menu
+      </button>
+    </div>
+
+    <script>
+      function voltarAoMenu() {
+        window.location.href = "index.html";
+      }
+    </script>
+    <div class="container">
+      <h1>Inspeção de Perímetro</h1>
+
+      <div class="header-section">
+        <div class="form-group">
+          <label for="inspectorName">Nome do Inspetor</label>
+          <input
+            type="text"
+            id="inspectorName"
+            value="Vitor Gonçalves"
+            readonly
+          />
+        </div>
+        <div class="form-group">
+          <label for="routeStatus">Status da Rota</label>
+          <div id="routeStatus" class="status-badge status-inactive">
+            Rota Inativa
+          </div>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="startRouteBtn" class="btn-primary" onclick="startRoute()">
+          Iniciar Rota
+        </button>
+        <button
+          id="endRouteBtn"
+          class="btn-danger hidden"
+          onclick="endRoute()"
+          disabled
+        >
+          Fim de Rota
+        </button>
+      </div>
+
+      <div id="locationInfo" class="location-info">
+        <strong>Localização Atual:</strong><br />
+        Latitude: <span id="latitude">-</span><br />
+        Longitude: <span id="longitude">-</span><br />
+        Precisão: <span id="accuracy">-</span>m
+      </div>
+
+      <div id="warningMessage" class="warning-message"></div>
+
+      <div id="reportsSection" class="reports-section">
+        <h2>Registrar Ocorrências</h2>
+
+        <div class="report-form">
+          <h3>Novo Relatório</h3>
+
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 10px;
+              margin-bottom: 12px;
+            "
+          >
+            <div class="form-group">
+              <label for="reportDate">Data</label>
+              <input type="date" id="reportDate" />
+            </div>
+            <div class="form-group">
+              <label for="reportTime">Horário</label>
+              <input type="time" id="reportTime" />
+            </div>
+          </div>
+
+          <div class="address-section">
+            <h4>Localização do Incidente</h4>
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="getAddress()"
+              style="width: 100%; margin-bottom: 10px"
+            >
+              Obter Endereço
+            </button>
+            <div id="addressError" class="error-message"></div>
+            <div id="addressSuccess" class="success-message"></div>
+
+            <div class="address-grid">
+              <div class="form-group">
+                <label for="rua">Rua</label>
+                <input type="text" id="rua" placeholder="Ex: Rua das Flores" />
+              </div>
+              <div class="form-group">
+                <label for="numero">Número</label>
+                <input type="text" id="numero" placeholder="Ex: 123" />
+              </div>
+            </div>
+
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                margin-top: 10px;
+              "
+            >
+              <div class="form-group">
+                <label for="reportLatitude">Latitude</label>
+                <input type="text" id="reportLatitude" placeholder="Auto" />
+              </div>
+              <div class="form-group">
+                <label for="reportLongitude">Longitude</label>
+                <input type="text" id="reportLongitude" placeholder="Auto" />
+              </div>
+            </div>
+          </div>
+
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 10px;
+              margin-top: 12px;
+              margin-bottom: 12px;
+            "
+          >
+            <div class="form-group">
+              <label for="classification">Classificação</label>
+              <select id="classification" onchange="updateSubclassification()">
+                <option value="">Selecione</option>
+                <option value="Cerca Eletrica">Cerca Eletrica</option>
+                <option value="Baldrame">Baldrame</option>
+                <option value="Mato">Mato</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="subclassification">Subclassificação</label>
+              <select id="subclassification">
+                <option value="">Selecione uma classificação</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 12px">
+            <label for="description">Descrição</label>
+            <textarea
+              id="description"
+              placeholder="Descreva a ocorrência em detalhes..."
+            ></textarea>
+          </div>
+
+          <div class="photo-section">
+            <h4>Fotos da Ocorrência</h4>
+
+            <div class="photo-buttons">
+              <div class="photo-item">
+                <label for="photoFile">Anexar Foto</label>
+                <input
+                  type="file"
+                  id="photoFile"
+                  accept="image/*"
+                  onchange="handlePhotoUpload(event)"
+                />
+              </div>
+              <div class="photo-item">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="openCamera()"
+                  style="width: 100%; margin-top: 0"
+                >
+                  Tirar Foto
+                </button>
+              </div>
+            </div>
+
+            <div id="photoGallery" class="photo-gallery"></div>
+          </div>
+
+          <button
+            class="btn-primary"
+            type="button"
+            onclick="addReport()"
+            style="width: 100%"
+          >
+            Adicionar Relatório
+          </button>
+        </div>
+
+        <div class="reports-list" id="reportsList"></div>
+
+        <div class="summary-section" id="summarySection">
+          <h3>Resumo da Rota</h3>
+          <div id="summaryContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cameraModal">
+      <div id="cameraContainer">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <canvas id="cameraCanvas"></canvas>
+        <div class="camera-controls">
+          <button class="btn-primary" onclick="capturePhoto()">Capturar</button>
+          <button class="btn-danger" onclick="closeCamera()">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="routeEndModal">
+      <div class="route-end-content">
+        <h2>Rota Finalizada!</h2>
+
+        <div class="route-end-distance">
+          <div class="label">Distancia Total Percorrida</div>
+          <div class="value" id="modalDistance">0 km</div>
+        </div>
+
+        <div class="route-end-item">
+          <label>Inspetor</label>
+          <div class="value" id="modalInspector">-</div>
+        </div>
+
+        <div class="route-end-item">
+          <label>Data de Inicio</label>
+          <div class="value" id="modalDateStart">-</div>
+        </div>
+
+        <div class="route-end-item">
+          <label>Hora de Inicio</label>
+          <div class="value" id="modalTimeStart">-</div>
+        </div>
+
+        <div class="route-end-item">
+          <label>Data de Termino</label>
+          <div class="value" id="modalDateEnd">-</div>
+        </div>
+
+        <div class="route-end-item">
+          <label>Hora de Termino</label>
+          <div class="value" id="modalTimeEnd">-</div>
+        </div>
+
+        <div class="route-end-item">
+          <label>Relatorios Registrados</label>
+          <div class="value" id="modalReportCount">0</div>
+        </div>
+
+        <div class="route-end-buttons">
+          <button class="btn-secondary" onclick="closeRouteEndModal()">
+            Fechar
+          </button>
+          <button class="btn-primary" onclick="downloadRouteSummary()">
+            Baixar Resumo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const GOOGLE_SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbwvBDS3mbeZoWoD7J7ZRuZgJzRVbTlHFLfRXmm_Lz-QDgFTp2HqjQGJWxO3zX2wTvN5eg/exec";
+
+      let routeActive = false;
+      let reports = [];
+      let currentLocation = { latitude: null, longitude: null, accuracy: null };
+      let startLocation = { latitude: null, longitude: null };
+      let watchId = null;
+      let geolocationDenied = false;
+      let photos = [];
+      let cameraStream = null;
+
+      const subclassOptions = {
+        "Cerca Eletrica": ["Funcionando", "Danificada", "Desligada"],
+        Baldrame: ["Intacto", "Quebrado", "Deslocado"],
+        Mato: ["Baixo", "Alto", "Invasivo"],
+        Outros: ["Especificar"],
+      };
+
+      function startRoute() {
+        console.log("Iniciando rota...");
+        routeActive = true;
+        document.getElementById("startRouteBtn").disabled = true;
+        document.getElementById("endRouteBtn").disabled = false;
+        document.getElementById("endRouteBtn").classList.remove("hidden");
+        document.getElementById("reportsSection").classList.add("show");
+        document.getElementById("locationInfo").classList.add("show");
+        document.getElementById("routeStatus").textContent = "Rota Ativa";
+        document
+          .getElementById("routeStatus")
+          .classList.remove("status-inactive");
+        document.getElementById("routeStatus").classList.add("status-active");
+
+        const now = new Date();
+        document.getElementById("reportDate").valueAsDate = now;
+        document.getElementById("reportTime").value = now
+          .toTimeString()
+          .slice(0, 5);
+
+        startLocationTracking();
+
+        setTimeout(() => {
+          startLocation.latitude = currentLocation.latitude;
+          startLocation.longitude = currentLocation.longitude;
+          console.log("Localizacao inicial capturada:", startLocation);
+        }, 2000);
+
+        loadReports();
+        alert("Rota iniciada!");
+      }
+
+      function endRoute() {
+        if (!routeActive) {
+          alert("Nenhuma rota ativa");
+          return;
+        }
+
+        const dateStart = document.getElementById("reportDate").value;
+        const timeStart = document.getElementById("reportTime").value;
+        const now = new Date();
+        const dateEnd = now.toISOString().split("T")[0];
+        const timeEnd = now.toTimeString().slice(0, 5);
+
+        const routeData = {
+          dateStart: dateStart,
+          timeStart: timeStart,
+          dateEnd: dateEnd,
+          timeEnd: timeEnd,
+          inspector: document.getElementById("inspectorName").value,
+          latStart:
+            startLocation.latitude || currentLocation.latitude || "-23.5505",
+          lonStart:
+            startLocation.longitude || currentLocation.longitude || "-46.6333",
+          latEnd: currentLocation.latitude || "-23.5505",
+          lonEnd: currentLocation.longitude || "-46.6333",
+          reportCount: reports.length,
+        };
+
+        fetch(GOOGLE_SCRIPT_URL + "?action=finishRoute", {
+          method: "POST",
+          body: JSON.stringify(routeData),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            if (result.success) {
+              openRouteEndModal(routeData, result.distance);
+            } else {
+              alert("Erro: " + result.message);
+            }
+          })
+          .catch((error) => {
+            console.error("Erro:", error);
+            const distance = calculateDistance(
+              parseFloat(routeData.latStart),
+              parseFloat(routeData.lonStart),
+              parseFloat(routeData.latEnd),
+              parseFloat(routeData.lonEnd),
+            );
+            openRouteEndModal(routeData, distance.toFixed(2));
+          });
+
+        routeActive = false;
+        document.getElementById("startRouteBtn").disabled = false;
+        document.getElementById("endRouteBtn").disabled = true;
+        document.getElementById("endRouteBtn").classList.add("hidden");
+        document.getElementById("reportsSection").classList.remove("show");
+        document.getElementById("locationInfo").classList.remove("show");
+        document.getElementById("routeStatus").textContent = "Rota Inativa";
+        document.getElementById("routeStatus").classList.add("status-inactive");
+        document
+          .getElementById("routeStatus")
+          .classList.remove("status-active");
+
+        stopLocationTracking();
+        generateSummary();
+      }
+
+      function calculateDistance(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = ((lat2 - lat1) * Math.PI) / 180;
+        const dLon = ((lon2 - lon1) * Math.PI) / 180;
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos((lat1 * Math.PI) / 180) *
+            Math.cos((lat2 * Math.PI) / 180) *
+            Math.sin(dLon / 2) *
+            Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+      }
+
+      function openRouteEndModal(routeData, distance) {
+        const modal = document.getElementById("routeEndModal");
+
+        document.getElementById("modalDateStart").textContent =
+          routeData.dateStart;
+        document.getElementById("modalTimeStart").textContent =
+          routeData.timeStart;
+        document.getElementById("modalDateEnd").textContent = routeData.dateEnd;
+        document.getElementById("modalTimeEnd").textContent = routeData.timeEnd;
+        document.getElementById("modalDistance").textContent = distance + " km";
+        document.getElementById("modalReportCount").textContent =
+          routeData.reportCount;
+        document.getElementById("modalInspector").textContent =
+          routeData.inspector;
+
+        modal.classList.add("show");
+      }
+
+      function closeRouteEndModal() {
+        const modal = document.getElementById("routeEndModal");
+        modal.classList.remove("show");
+      }
+
+      function downloadRouteSummary() {
+        const dateStart = document.getElementById("modalDateStart").textContent;
+        const timeStart = document.getElementById("modalTimeStart").textContent;
+        const dateEnd = document.getElementById("modalDateEnd").textContent;
+        const timeEnd = document.getElementById("modalTimeEnd").textContent;
+        const distance = document.getElementById("modalDistance").textContent;
+        const reportCount =
+          document.getElementById("modalReportCount").textContent;
+        const inspector = document.getElementById("modalInspector").textContent;
+
+        const content =
+          "RESUMO DA ROTA\n==============\n\nInspetor: " +
+          inspector +
+          "\n\nData de Inicio: " +
+          dateStart +
+          "\nHora de Inicio: " +
+          timeStart +
+          "\n\nData de Termino: " +
+          dateEnd +
+          "\nHora de Termino: " +
+          timeEnd +
+          "\n\nDistancia Total Percorrida: " +
+          distance +
+          "\nRelatorios Registrados: " +
+          reportCount +
+          "\n\nGerado em: " +
+          new Date().toLocaleString("pt-BR");
+
+        const element = document.createElement("a");
+        element.setAttribute(
+          "href",
+          "data:text/plain;charset=utf-8," + encodeURIComponent(content),
+        );
+        element.setAttribute("download", "Resumo_Rota_" + dateStart + ".txt");
+        element.style.display = "none";
+        document.body.appendChild(element);
+        element.click();
+        document.body.removeChild(element);
+
+        alert("Resumo baixado com sucesso!");
+      }
+
+      function startLocationTracking() {
+        if (navigator.geolocation) {
+          watchId = navigator.geolocation.watchPosition(
+            (position) => {
+              geolocationDenied = false;
+              currentLocation.latitude = position.coords.latitude.toFixed(6);
+              currentLocation.longitude = position.coords.longitude.toFixed(6);
+              currentLocation.accuracy = Math.round(position.coords.accuracy);
+
+              document.getElementById("latitude").textContent =
+                currentLocation.latitude;
+              document.getElementById("longitude").textContent =
+                currentLocation.longitude;
+              document.getElementById("accuracy").textContent =
+                currentLocation.accuracy;
+              document.getElementById("reportLatitude").value =
+                currentLocation.latitude;
+              document.getElementById("reportLongitude").value =
+                currentLocation.longitude;
+              document.getElementById("warningMessage").style.display = "none";
+            },
+            (error) => {
+              console.error("Erro de geolocation:", error);
+              geolocationDenied = true;
+
+              const warningDiv = document.getElementById("warningMessage");
+              warningDiv.innerHTML =
+                "Aviso: Geolocation negada! Preencha manualmente os campos de latitude e longitude.";
+              warningDiv.style.display = "block";
+
+              currentLocation.latitude = "-23.5505";
+              currentLocation.longitude = "-46.6333";
+              currentLocation.accuracy = 0;
+
+              document.getElementById("latitude").textContent =
+                currentLocation.latitude + " (teste)";
+              document.getElementById("longitude").textContent =
+                currentLocation.longitude + " (teste)";
+              document.getElementById("reportLatitude").value =
+                currentLocation.latitude;
+              document.getElementById("reportLongitude").value =
+                currentLocation.longitude;
+            },
+            { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 },
+          );
+        }
+      }
+
+      function stopLocationTracking() {
+        if (watchId) {
+          navigator.geolocation.clearWatch(watchId);
+          watchId = null;
+        }
+      }
+
+      function getAddress() {
+        const lat = document.getElementById("reportLatitude").value;
+        const lon = document.getElementById("reportLongitude").value;
+
+        if (!lat || !lon) {
+          alert(
+            "Preencha latitude e longitude manualmente ou permita geolocation",
+          );
+          return;
+        }
+
+        const btn = event.target;
+        btn.disabled = true;
+        btn.textContent = "Buscando...";
+
+        fetch(
+          "https://nominatim.openstreetmap.org/reverse?format=json&lat=" +
+            lat +
+            "&lon=" +
+            lon +
+            "&addressdetails=1&zoom=18&language=pt",
+        )
+          .then((r) => r.json())
+          .then((data) => {
+            if (data && data.address) {
+              document.getElementById("rua").value = data.address.road || "";
+              document.getElementById("numero").value =
+                data.address.house_number || "";
+              document.getElementById("addressSuccess").textContent =
+                "Endereco obtido!";
+              document.getElementById("addressSuccess").style.display = "block";
+            }
+          })
+          .catch((error) => {
+            document.getElementById("addressError").textContent =
+              "Erro: " + error.message;
+            document.getElementById("addressError").style.display = "block";
+          })
+          .finally(() => {
+            btn.disabled = false;
+            btn.textContent = "Obter Endereco";
+          });
+      }
+
+      function updateSubclassification() {
+        const classification = document.getElementById("classification").value;
+        const subclassSelect = document.getElementById("subclassification");
+        subclassSelect.innerHTML = '<option value="">Selecione</option>';
+
+        if (classification && subclassOptions[classification]) {
+          subclassOptions[classification].forEach((option) => {
+            const opt = document.createElement("option");
+            opt.value = option;
+            opt.textContent = option;
+            subclassSelect.appendChild(opt);
+          });
+        }
+      }
+
+      function openCamera() {
+        const modal = document.getElementById("cameraModal");
+        const video = document.getElementById("cameraVideo");
+
+        modal.classList.add("show");
+
+        navigator.mediaDevices
+          .getUserMedia({
+            video: { facingMode: "environment" },
+          })
+          .then((stream) => {
+            cameraStream = stream;
+            video.srcObject = stream;
+          })
+          .catch((error) => {
+            alert("Erro ao acessar camera: " + error.message);
+            modal.classList.remove("show");
+          });
+      }
+
+      function capturePhoto() {
+        const video = document.getElementById("cameraVideo");
+        const canvas = document.getElementById("cameraCanvas");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0);
+
+        const photoData = canvas.toDataURL("image/jpeg", 0.8);
+        photos.push(photoData);
+
+        displayPhotos();
+        closeCamera();
+        alert("Foto capturada com sucesso!");
+      }
+
+      function closeCamera() {
+        const modal = document.getElementById("cameraModal");
+        const video = document.getElementById("cameraVideo");
+
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((track) => track.stop());
+          cameraStream = null;
+        }
+
+        video.srcObject = null;
+        modal.classList.remove("show");
+      }
+
+      function handlePhotoUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            photos.push(e.target.result);
+            displayPhotos();
+            document.getElementById("photoFile").value = "";
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function displayPhotos() {
+        const gallery = document.getElementById("photoGallery");
+        gallery.innerHTML = "";
+
+        photos.forEach((photo, index) => {
+          const item = document.createElement("div");
+          item.className = "photo-gallery-item";
+          item.innerHTML =
+            '<img src="' +
+            photo +
+            '" alt="Foto ' +
+            (index + 1) +
+            '"><button class="remove-btn" onclick="removePhoto(' +
+            index +
+            ')">x</button>';
+          gallery.appendChild(item);
+        });
+      }
+
+      function removePhoto(index) {
+        photos.splice(index, 1);
+        displayPhotos();
+      }
+
+      function addReport() {
+        const date = document.getElementById("reportDate").value;
+        const time = document.getElementById("reportTime").value;
+        const latitude = document.getElementById("reportLatitude").value;
+        const longitude = document.getElementById("reportLongitude").value;
+        const rua = document.getElementById("rua").value;
+        const numero = document.getElementById("numero").value;
+        const classification = document.getElementById("classification").value;
+        const subclassification =
+          document.getElementById("subclassification").value;
+        const description = document.getElementById("description").value;
+
+        if (
+          !date ||
+          !time ||
+          !classification ||
+          !subclassification ||
+          !description
+        ) {
+          alert("Preencha todos os campos obrigatorios");
+          return;
+        }
+
+        const reportData = {
+          date: date,
+          time: time,
+          latitude: latitude,
+          longitude: longitude,
+          rua: rua,
+          numero: numero,
+          classification: classification,
+          subclassification: subclassification,
+          description: description,
+          inspector: document.getElementById("inspectorName").value,
+          photos: photos,
+        };
+
+        fetch(GOOGLE_SCRIPT_URL + "?action=addReport", {
+          method: "POST",
+          body: JSON.stringify(reportData),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            if (result.success) {
+              alert("Relatorio salvo no Google Sheets!");
+              reports.push(reportData);
+
+              document.getElementById("reportDate").valueAsDate = new Date();
+              document.getElementById("reportTime").value = new Date()
+                .toTimeString()
+                .slice(0, 5);
+              document.getElementById("classification").value = "";
+              document.getElementById("subclassification").value = "";
+              document.getElementById("description").value = "";
+              document.getElementById("rua").value = "";
+              document.getElementById("numero").value = "";
+              photos = [];
+              displayPhotos();
+
+              displayReports();
+            } else {
+              alert("Erro: " + result.message);
+            }
+          })
+          .catch((error) => alert("Erro: " + error.message));
+      }
+
+      function loadReports() {
+        fetch(GOOGLE_SCRIPT_URL + "?action=getAllReports", {
+          method: "POST",
+          body: JSON.stringify({}),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            if (result.success) {
+              reports = result.data;
+              displayReports();
+            }
+          })
+          .catch((error) => console.error("Erro ao carregar:", error));
+      }
+
+      function displayReports() {
+        const reportsList = document.getElementById("reportsList");
+        reportsList.innerHTML = "";
+
+        const grouped = {};
+        reports.forEach((report) => {
+          if (!grouped[report.classification]) {
+            grouped[report.classification] = [];
+          }
+          grouped[report.classification].push(report);
+        });
+
+        Object.keys(grouped).forEach((classification) => {
+          const section = document.createElement("div");
+          section.innerHTML =
+            '<h3 style="margin-top: 15px; color: #333; border-bottom: 2px solid #2196F3; padding-bottom: 8px;">' +
+            classification +
+            "</h3>";
+          reportsList.appendChild(section);
+
+          grouped[classification].forEach((report, index) => {
+            const reportDiv = document.createElement("div");
+            reportDiv.className = "report-item";
+
+            let photosHTML = "";
+            if (report.photoLinks && report.photoLinks.length > 0) {
+              photosHTML =
+                '<div style="margin-top: 8px;"><strong>Fotos:</strong><br>';
+              report.photoLinks.forEach((link, i) => {
+                if (link) {
+                  photosHTML +=
+                    '<a href="' +
+                    link +
+                    '" target="_blank" style="color: #2196f3; text-decoration: none;">Foto ' +
+                    (i + 1) +
+                    "</a><br>";
+                }
+              });
+              photosHTML += "</div>";
+            }
+
+            reportDiv.innerHTML =
+              "<h4>" +
+              classification +
+              " - " +
+              report.subclassification +
+              "</h4><p><strong>Data:</strong> " +
+              report.date +
+              "</p><p><strong>Horario:</strong> " +
+              report.time +
+              "</p><p><strong>Endereco:</strong> " +
+              report.rua +
+              ", " +
+              report.numero +
+              "</p><p><strong>GPS:</strong> " +
+              report.latitude +
+              ", " +
+              report.longitude +
+              "</p><p><strong>Descricao:</strong> " +
+              report.description +
+              "</p><p><strong>Fotos:</strong> " +
+              (report.photoCount || 0) +
+              "</p>" +
+              photosHTML;
+            reportsList.appendChild(reportDiv);
+          });
+        });
+
+        if (reports.length > 0) {
+          document.getElementById("summarySection").classList.add("show");
+          generateSummary();
+        }
+      }
+
+      function generateSummary() {
+        const summaryContent = document.getElementById("summaryContent");
+        const grouped = {};
+
+        reports.forEach((report) => {
+          if (!grouped[report.classification]) {
+            grouped[report.classification] = 0;
+          }
+          grouped[report.classification]++;
+        });
+
+        let summaryHTML =
+          '<div class="summary-item"><strong>Total:</strong> ' +
+          reports.length +
+          "</div>";
+        Object.keys(grouped).forEach((classification) => {
+          summaryHTML +=
+            '<div class="summary-item"><strong>' +
+            classification +
+            ":</strong> " +
+            grouped[classification] +
+            "</div>";
+        });
+
+        summaryContent.innerHTML = summaryHTML;
+      }
+    </script>
+  </body>
+</html>
